@@ -2,7 +2,7 @@
 
 Приложение для подбора фильмов в стиле Tinder: свайпы, TMDB, рекомендации по жанрам.
 
-**Стек:** Swift 5, SwiftUI, iOS **26.5** (Xcode 26), `@Observable`, async/await, URLSession.
+**Стек:** Swift 5, SwiftUI, iOS 26+, `@Observable`, async/await, URLSession.
 
 ## Открыть в Xcode
 
@@ -10,22 +10,22 @@
 Flick.xcodeproj
 ```
 
-Папка с кодом: **`Flick/`** — все экраны и сервисы здесь.
-
-> React Native / Expo файлы в корне (`app/`, `ios/`, `node_modules/`) — старый эксперимент, **не используй** для сборки. Нативное приложение только в `Flick.xcodeproj`.
+Исходники — в папке **`Flick/`**.
 
 ## Настройка TMDB
 
-1. Ключ: [themoviedb.org/settings/api](https://www.themoviedb.org/settings/api)
-2. Вставь в `Flick/Services/TMDBService.swift` → `TMDBConfiguration.apiKey`:
+1. Получи ключ: [themoviedb.org/settings/api](https://www.themoviedb.org/settings/api)
+2. Открой `Flick/Config/CatalogSecrets.swift` и вставь ключ:
 
 ```swift
-static let apiKey = "ваш_ключ"
+static let tmdbAPIKey = "ваш_ключ"
 ```
+
+Файл `CatalogSecrets.swift` в `.gitignore` — ключ не попадёт в Git.
 
 ## Запуск
 
-1. Открой `Flick.xcodeproj` в Xcode 26
+1. Открой `Flick.xcodeproj` в Xcode
 2. Схема **Flick** → симулятор iPhone
 3. **⌘R**
 
@@ -33,16 +33,17 @@ static let apiKey = "ваш_ключ"
 
 | Вкладка | Описание |
 |---------|----------|
-| Discover | Свайп-лента + кнопки действий |
-| For You | Подборки по вкусу и trending |
-| Saved | Избранное |
-| Profile | Статистика и taste profile |
+| Лента | Свайп-лента + кнопки действий |
+| Поиск | Поиск фильмов в TMDB |
+| Моё | Смотрел / Хочу / Избранное |
+| Для тебя | Персональные подборки |
+| Профиль | Статистика и вкус |
 
 ## Архитектура
 
 ```
 Flick/
-  Config/          Secrets (API key)
+  Config/          CatalogConfiguration, CatalogSecrets
   Models/
   Services/        TMDB, RecommendationEngine, UserLibraryStore
   Views/           SwiftUI экраны
@@ -50,11 +51,10 @@ Flick/
   Utilities/
 ```
 
-## Рекомендации
+## GitHub
 
-| Действие | Вес жанра |
-|----------|-----------|
-| Dislike | -3 |
-| Interested | +2 |
-| Watched | +1 |
-| Favorite | +4 |
+```bash
+git add .
+git commit -m "описание"
+git push
+```

@@ -1,33 +1,25 @@
-# Открыть Flick в Xcode 26
+# Открыть Flick в Xcode
 
-## Важно
-
-Полностью **закрой Xcode** (⌘Q), затем открой:
+1. Полностью **закрой Xcode** (⌘Q)
+2. Открой:
 
 ```
-/Users/lesha/Documents/XCODE/Flick/Flick.xcodeproj
+Flick.xcodeproj
 ```
-
-Не открывай:
-- `ios/Flick.xcodeproj` — старый React Native
-- `_LegacySwift/` — шаблон Hello World
 
 ## Что должно быть в навигаторе
 
-После переоткрытия в группе **Flick** видны папки:
-
+- `Config`
 - `Models`
 - `Services`
-- `Views` (Feed, Detail, Onboarding…)
+- `Views` (Feed, Library, Search…)
 - `FlickApp.swift`
-
-Версия проекта: **2.0** (см. General → Version).
 
 ## Запуск
 
-1. `Flick/Services/TMDBService.swift` → `TMDBConfiguration.apiKey = "…"`
-2. Симулятор iPhone 17 (iOS 26.5)
+1. `Flick/Config/CatalogSecrets.swift` → `tmdbAPIKey = "…"`
+2. Симулятор iPhone
 3. **Product → Clean Build Folder** (⇧⌘K)
 4. **Run** (⌘R)
 
-Первый экран — **onboarding жанров**, не «Hello, world».
+Первый экран — **онбординг жанров**.

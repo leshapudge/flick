@@ -1,18 +1,3 @@
-node_modules/
-.expo/
-dist/
-npm-debug.*
-*.jks
-*.p8
-*.p12
-*.key
-*.mobileprovision
-*.orig.*
-web-build/
-.env
-.env.local
-.DS_Store
-
 # Xcode
 build/
 DerivedData/
@@ -22,5 +7,8 @@ xcuserdata/
 *.hmap
 *.ipa
 
-# Archives / legacy
-_ExpoRN_archive/
+# macOS
+.DS_Store
+
+# Secrets (keep keys local)
+Flick/Config/CatalogSecrets.swift
